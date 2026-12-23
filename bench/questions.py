@@ -6,15 +6,17 @@ import re
 NAMES = ("Asha", "Ben", "Chen", "Dina", "Emil", "Farah", "Goran", "Hana")
 THINGS = ("apples", "books", "candles", "pens", "stamps", "marbles")
 CITIES = ("Lisbon", "Oslo", "Quito", "Hanoi", "Accra", "Lima")
-INSTRUCTION = "Work it out in one or two short sentences, then end with a line of the form: Answer: <answer>"
+INSTRUCTION = "Work it out in one or two short sentences. Then write Answer: and nothing but the answer."
 
 
 def shopping(rng):
-    who, thing = rng.choice(NAMES), rng.choice(THINGS)
+    who, (one, two) = rng.choice(NAMES), rng.sample(THINGS, 2)
     boxes, each, given, price = rng.randint(3, 9), rng.randint(4, 12), rng.randint(2, 9), rng.randint(2, 6)
-    text = (f"{who} buys {boxes} boxes with {each} {thing} in each, gives away {given} {thing}, and sells the rest "
-            f"for {price} coins each. How many coins does {who} get?")
-    return text, str((boxes * each - given) * price)
+    more, cost = rng.randint(2, 9), rng.randint(2, 9)
+    text = (f"{who} has {boxes} boxes with {each} {one} in each, gives away {given} {one}, and sells the rest for "
+            f"{price} coins each. Then {who} buys {more} {two} for {cost} coins each. "
+            f"How many coins are left from the sale?")
+    return text, str((boxes * each - given) * price - more * cost)
 
 
 def clock_time(rng):
@@ -24,15 +26,15 @@ def clock_time(rng):
     return text, f"{end // 60:02}:{end % 60:02}"
 
 
-def oldest(rng):
-    people = rng.sample(NAMES, 4)
+def ages_in_a_row(rng):
+    people = rng.sample(NAMES, 6)
     first = rng.randint(20, 60)
-    gaps = [rng.randint(1, 9) * rng.choice((-1, 1)) for _ in range(3)]
-    ages, facts = [first], [f"{people[0]} is {first}."]
+    gaps = [rng.randint(1, 9) * rng.choice((-1, 1)) for _ in range(5)]
+    age, facts = first, [f"{people[0]} is {first}."]
     for i, gap in enumerate(gaps):
-        ages.append(ages[-1] + gap)
+        age += gap
         facts.append(f"{people[i + 1]} is {abs(gap)} years {'older' if gap > 0 else 'younger'} than {people[i]}.")
-    return f"{' '.join(facts)} How old is {people[3]}?", str(ages[-1])
+    return f"{' '.join(facts)} How old is {people[5]}?", str(age)
 
 
 def look_up(rng):
@@ -43,7 +45,7 @@ def look_up(rng):
     return f"{' '.join(lines)} Which city does order {orders[pick]} ship to?", cities[pick]
 
 
-FAMILIES = (shopping, clock_time, oldest, look_up)
+FAMILIES = (shopping, clock_time, ages_in_a_row, look_up)
 
 
 def make(count, seed):

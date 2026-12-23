@@ -579,20 +579,20 @@
    "full": {
     "runs": 20,
     "requests": 14232,
-    "in_time": 0.9835,
-    "goodput_per_second": 11.6642,
-    "refused": 0.0063,
-    "late": 0.0042,
+    "in_time": 0.9845,
+    "goodput_per_second": 11.6767,
+    "refused": 0.0059,
+    "late": 0.0036,
     "failed": 0.006,
     "first_choice": 0.6024,
-    "p50": 0.404,
-    "p95": 0.8556,
-    "p99": 1.4582,
-    "told_no_p95": 1.8863,
+    "p50": 0.4073,
+    "p95": 0.8572,
+    "p99": 1.3892,
+    "told_no_p95": 1.884,
     "in_time_margin": 0.0049
    },
    "full_minus_simple": {
-    "difference": 0.274,
+    "difference": 0.2751,
     "margin": 0.0136,
     "p": 5e-05
    }

@@ -18,7 +18,7 @@ def about():
     return {
         "date": datetime.date.today().isoformat(),
         "commit": _output("git", "rev-parse", "--short", "HEAD"),
-        "uncommitted_changes": bool(_output("git", "status", "--porcelain", "--", "gateway", "sim", "bench")),
+        "uncommitted_changes": bool(_output("git", "status", "--porcelain", "-uno", "--", "gateway", "sim", "bench")),
         "machine": _output("sysctl", "-n", "machdep.cpu.brand_string") or platform.processor() or platform.machine(),
         "cores": os.cpu_count(),
         "system": platform.platform(),

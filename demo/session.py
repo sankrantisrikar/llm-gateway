@@ -17,10 +17,10 @@ GAUGE_EVERY = 0.1
 NORMAL_RATE, BUSY_RATE = 12, 32
 # Seconds of traffic, requests per second, provider A's state, and the providers in use.
 TRAFFIC = {
-    1: (6, NORMAL_RATE, "ok", "both"),
-    2: (9, NORMAL_RATE, "hang", "both"),
-    3: (8, NORMAL_RATE, "ok", "both"),
-    4: (8, BUSY_RATE, "ok", "only-a"),
+    1: (5, NORMAL_RATE, "ok", "both"),
+    2: (7, NORMAL_RATE, "hang", "both"),
+    3: (6, NORMAL_RATE, "ok", "both"),
+    4: (6, BUSY_RATE, "ok", "only-a"),
 }
 STEPS = 7
 LONG_ANSWER = 400

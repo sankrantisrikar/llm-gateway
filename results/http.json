@@ -1,0 +1,312 @@
+{
+ "about": {
+  "date": "2026-12-24",
+  "commit": "a8227f1",
+  "uncommitted_changes": true,
+  "machine": "Apple M4",
+  "cores": 10,
+  "system": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "aiohttp": "3.14.5",
+  "load_average_at_start": [
+   6.9,
+   5.0,
+   4.4
+  ]
+ },
+ "simulated_models": true,
+ "seeds": [
+  200,
+  201
+ ],
+ "seconds_per_run": 26,
+ "fault_from_to": [
+  8,
+  17
+ ],
+ "scenarios": {
+  "load-0.8": {
+   "none": {
+    "real": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.5653,
+     "p95": 0.9086,
+     "p99": 1.039,
+     "told_no_p95": null
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.548,
+     "p95": 0.8814,
+     "p99": 1.0042,
+     "told_no_p95": null
+    }
+   },
+   "simple": {
+    "real": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.5659,
+     "p95": 0.9104,
+     "p99": 1.0378,
+     "told_no_p95": null
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.548,
+     "p95": 0.8814,
+     "p99": 1.0042,
+     "told_no_p95": null
+    }
+   },
+   "full": {
+    "real": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.562,
+     "p95": 0.9011,
+     "p99": 1.0301,
+     "told_no_p95": null
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 700,
+     "in_time": 1.0,
+     "goodput_per_second": 13.4615,
+     "refused": 0.0,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 1.0,
+     "p50": 0.548,
+     "p95": 0.8814,
+     "p99": 1.0042,
+     "told_no_p95": null
+    }
+   }
+  },
+  "load-2.0": {
+   "none": {
+    "real": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.1092,
+     "goodput_per_second": 3.6154,
+     "refused": 0.0,
+     "late": 0.8908,
+     "failed": 0.0,
+     "first_choice": 0.1092,
+     "p50": 2.0002,
+     "p95": 2.0011,
+     "p99": 2.0013,
+     "told_no_p95": null
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.1129,
+     "goodput_per_second": 3.7308,
+     "refused": 0.0,
+     "late": 0.8871,
+     "failed": 0.0,
+     "first_choice": 0.1129,
+     "p50": 2.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "told_no_p95": null
+    }
+   },
+   "simple": {
+    "real": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.4914,
+     "goodput_per_second": 16.3462,
+     "refused": 0.5074,
+     "late": 0.0012,
+     "failed": 0.0,
+     "first_choice": 0.4914,
+     "p50": 1.4574,
+     "p95": 1.7885,
+     "p99": 1.9056,
+     "told_no_p95": 0.0021
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.501,
+     "goodput_per_second": 16.6538,
+     "refused": 0.499,
+     "late": 0.0,
+     "failed": 0.0,
+     "first_choice": 0.501,
+     "p50": 1.4341,
+     "p95": 1.7366,
+     "p99": 1.8419,
+     "told_no_p95": 0.0
+    }
+   },
+   "full": {
+    "real": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.4738,
+     "goodput_per_second": 15.7692,
+     "refused": 0.4964,
+     "late": 0.0298,
+     "failed": 0.0,
+     "first_choice": 0.4738,
+     "p50": 1.6318,
+     "p95": 1.9998,
+     "p99": 2.0006,
+     "told_no_p95": 0.0018
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 1738,
+     "in_time": 0.4711,
+     "goodput_per_second": 15.6731,
+     "refused": 0.4896,
+     "late": 0.0393,
+     "failed": 0.0,
+     "first_choice": 0.4711,
+     "p50": 1.6419,
+     "p95": 2.0,
+     "p99": 2.0,
+     "told_no_p95": 0.0
+    }
+   }
+  },
+  "outage-hang": {
+   "none": {
+    "real": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.6423,
+     "goodput_per_second": 8.0769,
+     "refused": 0.0,
+     "late": 0.3577,
+     "failed": 0.0,
+     "first_choice": 0.6423,
+     "p50": 0.6892,
+     "p95": 2.001,
+     "p99": 2.0011,
+     "told_no_p95": null
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.6392,
+     "goodput_per_second": 8.0385,
+     "refused": 0.0,
+     "late": 0.3608,
+     "failed": 0.0,
+     "first_choice": 0.6392,
+     "p50": 0.676,
+     "p95": 2.0,
+     "p99": 2.0,
+     "told_no_p95": null
+    }
+   },
+   "simple": {
+    "real": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.7083,
+     "goodput_per_second": 8.9038,
+     "refused": 0.0442,
+     "late": 0.2307,
+     "failed": 0.0168,
+     "first_choice": 0.6668,
+     "p50": 0.8181,
+     "p95": 2.0011,
+     "p99": 2.0014,
+     "told_no_p95": 1.4347
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.7066,
+     "goodput_per_second": 8.8846,
+     "refused": 0.0412,
+     "late": 0.2339,
+     "failed": 0.0184,
+     "first_choice": 0.6699,
+     "p50": 0.743,
+     "p95": 2.0,
+     "p99": 2.0,
+     "told_no_p95": 1.58
+    }
+   },
+   "full": {
+    "real": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.9571,
+     "goodput_per_second": 12.0385,
+     "refused": 0.0245,
+     "late": 0.0031,
+     "failed": 0.0154,
+     "first_choice": 0.5934,
+     "p50": 0.4359,
+     "p95": 0.9112,
+     "p99": 1.3278,
+     "told_no_p95": 1.7873
+    },
+    "simulated": {
+     "runs": 2,
+     "requests": 654,
+     "in_time": 0.9541,
+     "goodput_per_second": 12.0,
+     "refused": 0.0245,
+     "late": 0.0031,
+     "failed": 0.0184,
+     "first_choice": 0.584,
+     "p50": 0.42,
+     "p95": 0.8981,
+     "p99": 1.342,
+     "told_no_p95": 1.8752
+    }
+   }
+  }
+ },
+ "worst_sending_delay_ms": 10.8,
+ "overhead": {
+  "rounds": 400,
+  "direct_ms_p50": 0.223,
+  "through_gateway_ms_p50": 0.556,
+  "through_gateway_ms_p95": 1.546
+ }
+}
