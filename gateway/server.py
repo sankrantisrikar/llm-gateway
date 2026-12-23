@@ -22,8 +22,7 @@ def make_app(gateway, keys, default_deadline=10.0):
     app = web.Application(client_max_size=1_000_000)
     app[GATEWAY], app[KEYS], app[DEFAULT_DEADLINE] = gateway, keys, default_deadline
     app.router.add_post("/v1/chat/completions", chat)
-    app.router.add_get("/stats", lambda request: web.json_response(gateway.stats()))
-    app.router.add_get("/health", lambda request: web.json_response({"status": "ok"}))
+    app.router.add_get("/stats", stats)
     return app
 
 
@@ -34,6 +33,10 @@ async def start(app, port, host="127.0.0.1"):
     site = web.TCPSite(runner, host, port, backlog=1024)
     await site.start()
     return runner, runner.addresses[0][1]
+
+
+async def stats(http_request):
+    return web.json_response(http_request.app[GATEWAY].stats())
 
 
 async def chat(http_request):

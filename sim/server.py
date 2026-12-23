@@ -22,8 +22,8 @@ def make_app(model):
             async for chunk in chunks:
                 if not response.prepared:
                     await response.prepare(request)
-                part = {"choices": [{"index": 0, "delta": {"content": chunk.text}, "finish_reason": chunk.finish_reason}]}
-                await response.write(f"data: {json.dumps(part)}\n\n".encode())
+                choice = {"index": 0, "delta": {"content": chunk.text}, "finish_reason": chunk.finish_reason}
+                await response.write(f"data: {json.dumps({"choices": [choice]})}\n\n".encode())
             await response.write(b"data: [DONE]\n\n")
         except ProviderError:
             if not response.prepared:

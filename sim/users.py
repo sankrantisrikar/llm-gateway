@@ -25,7 +25,8 @@ class Experience:
     provider: str | None = None
 
 
-OUTCOMES = {"overloaded": "refused", "unavailable": "refused", "deadline_exceeded": "late", "providers_failed": "failed"}
+OUTCOMES = {"overloaded": "refused", "unavailable": "refused", "deadline_exceeded": "late",
+            "providers_failed": "failed"}
 
 
 def schedule(rate, seconds, seed, patience=(2.0,)):

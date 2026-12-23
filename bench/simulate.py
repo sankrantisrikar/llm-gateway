@@ -88,7 +88,8 @@ SCENARIOS = {
 }
 VARIANTS = {
     "none, model keeps working after the caller leaves": (Scenario(1.5, stops_when_left=False), NO_PROTECTION),
-    **{f"simple, {n:g} waiting per slot": (Scenario(1.5), replace(SIMPLE_LIMITS, waiting_per_slot=n)) for n in (1, 2, 4)},
+    **{f"simple, {n} waiting per slot": (Scenario(1.5), replace(SIMPLE_LIMITS, waiting_per_slot=n))
+       for n in (1, 2, 4)},
     **{f"full, {k:g} deviations": (Scenario(1.5), replace(FULL, deviations=k)) for k in (0, 1, 2, 4)},
     "full, hang, no breaker": (OUTAGES["outage-hang"], replace(FULL, breaker=False)),
     "full, slow, no deadline check": (OUTAGES["outage-slow"], replace(FULL, deadline_aware=False, waiting_per_slot=2)),

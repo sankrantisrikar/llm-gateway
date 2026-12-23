@@ -166,26 +166,29 @@ class Gateway:
         raise ProvidersFailed("; ".join(f"{name}: {reason}" for name, reason in failures.items()))
 
     async def _attempt(self, lane, permit, flight):
-        started = None
         try:
             self._emit("waiting", flight.request, provider=lane.name)
             async with lane.limiter.slot():
-                started = now()
-                flight.attempts.append(lane.name)
-                self._emit("sent", flight.request, provider=lane.name)
-                await self._stream(lane.provider, flight)
-            permit.success(now())
-            lane.service.observe(now() - started, now())
+                await self._call(lane, permit, flight)
+        finally:
+            permit.release(now())
+
+    async def _call(self, lane, permit, flight):
+        """Record how it went while still holding the slot: a failure may send the next in line elsewhere."""
+        started = now()
+        flight.attempts.append(lane.name)
+        self._emit("sent", flight.request, provider=lane.name)
+        try:
+            await self._stream(lane.provider, flight)
         except ProviderError:
             if self.policy.breaker:
                 permit.failure(now())
             raise
         except asyncio.CancelledError:
-            if started is not None:
-                lane.service.observe_unfinished(now() - started, now())
+            lane.service.observe_unfinished(now() - started, now())
             raise
-        finally:
-            permit.release(now())
+        permit.success(now())
+        lane.service.observe(now() - started, now())
 
     async def _stream(self, provider, flight):
         limit, late = self.policy.first_token_timeout, "sent nothing in time"

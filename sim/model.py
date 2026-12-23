@@ -6,7 +6,7 @@ import random
 from gateway.errors import ProviderError
 from gateway.request import Chunk
 
-WORDS = "the queue is short so your answer starts now and ends before the time you asked for".split()
+WORDS = ("the", "queue", "is", "short", "so", "your", "answer", "starts", "now", "and", "ends", "in", "time")
 MODES = ("ok", "errors", "hang", "slow")
 TOKENS_PER_CHUNK = 5
 
