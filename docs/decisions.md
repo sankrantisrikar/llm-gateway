@@ -35,6 +35,8 @@ Two ways this could go wrong:
 
 - **It could lock itself out.** If a slow spell makes the estimate longer than every deadline, nothing is admitted and
   nothing corrects the estimate. So after 5 seconds without a measurement, one request goes through as a probe.
+  **Changed** after the first development run: the probe's result replaces the estimate. At first it was averaged in, and
+  after a slow spell the better provider stayed unused for many probes.
 - **It only hears about successes.** A request that ran out of time while being served still proves the service time was
   *at least* that long, so it counts when it is longer than the mean.
 
@@ -49,7 +51,7 @@ probe through at a time, and three successes in a row close it.
 - Results from before the breaker last changed state are ignored: a slow failure from the outage must not count against the
   recovered provider.
 - When it opens, requests waiting for that provider move to the next one instead of waiting for slots that hang.
-- A caller's own mistake (a 4xx other than 408 and 429) is not a provider failure and is not retried elsewhere.
+- A caller's own mistake (400, 413 or 422) is not a provider failure and is not retried elsewhere.
 
 **No hedging.** Sending a second copy after a delay cuts tail latency when there is spare capacity. In overload it adds the
 load that caused the problem, and for language models each copy is expensive.
