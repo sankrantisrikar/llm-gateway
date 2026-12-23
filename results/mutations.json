@@ -1,0 +1,25 @@
+{
+ "control": "passed",
+ "mutants": {
+  "cache ignores the tenant": "caught",
+  "sampled answers are shared": "caught",
+  "second-choice answers are kept": "caught",
+  "fallback after text was sent": "caught",
+  "the model keeps working after the caller left": "caught",
+  "the first reader to leave stops the others": "caught",
+  "a stopped flight can still be joined": "caught",
+  "a shared flight keeps the first deadline": "caught",
+  "a slot is lost when cancelled at handover": "caught",
+  "a newcomer can take a handed-over slot": "caught",
+  "waiting requests stay with a broken provider": "caught",
+  "old failures count against a recovered provider": "caught",
+  "a probe whose caller left blocks all later probes": "caught",
+  "many probes at once": "caught",
+  "a bad estimate is never tested again": "caught",
+  "the estimate ignores the queue": "caught",
+  "no first-token timeout": "caught",
+  "a cut-off answer counts as complete": "caught",
+  "unknown fields are ignored": "caught",
+  "the connection to the model stays open": "caught"
+ }
+}

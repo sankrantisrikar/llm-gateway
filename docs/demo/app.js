@@ -55,7 +55,7 @@ async function liveSource() {
 
 async function recordedSource() {
   const recording = await getJson("recording.json");
-  $("notice").innerHTML = `<strong>Recorded replay.</strong> A real run of the gateway from ${recording.recorded}, with simulated models. Nothing is running behind this page.`;
+  $("notice").innerHTML = `<strong>Recorded replay</strong> of a real run (${recording.recorded}) with simulated models. Nothing runs behind this page.`;
   return async function* (number) {
     const events = recording.steps[number];
     if (!events.length) return;
@@ -149,7 +149,7 @@ class Side {
     const [left, right] = [this.x(0), this.x(SECONDS)];
     if (this.marks.some((mark) => mark.due >= OUTAGE[0])) {
       chart.append(svg("rect", { class: "outage", x: this.x(OUTAGE[0]), y: this.y(PATIENCE), width: this.x(OUTAGE[1]) - this.x(OUTAGE[0]), height: this.y(0) - this.y(PATIENCE) }));
-      this.label(chart, this.x(OUTAGE[0]) + 4, this.y(0) - 5, "A is down");
+      this.label(chart, this.x(OUTAGE[0]) + 4, this.y(PATIENCE) + 16, "A is down");
     }
     for (const seconds of [0, 1]) {
       chart.append(svg("line", { class: "grid", x1: left, x2: right, y1: this.y(seconds), y2: this.y(seconds) }));

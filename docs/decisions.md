@@ -50,6 +50,8 @@ probe through at a time, and three successes in a row close it.
 - A client that leaves is neither a success nor a failure, but it must give its probe place back.
 - Results from before the breaker last changed state are ignored: a slow failure from the outage must not count against the
   recovered provider.
+- A failure is recorded before the slot is handed on. **Changed** after a test: the next in line had been sent to a
+  provider whose breaker opened in the same moment.
 - When it opens, requests waiting for that provider move to the next one instead of waiting for slots that hang.
 - A caller's own mistake (400, 413 or 422) is not a provider failure and is not retried elsewhere.
 
@@ -100,3 +102,12 @@ so using both is not twice the capacity.
 
 Hedging, semantic caching (similar questions can have different answers), priorities and fairness between tenants, batching
 (llama.cpp does it), cost accounting, tool calls, images, several replicas.
+
+## 10. After the results
+
+- **The simple queue is better in steady overload**, by 1 to 3 points. More caution (4 deviations) would close the gap. The
+  setting stays at 2, because it was chosen in advance and changing it now would fit the test.
+- **First-token timeout of 1 second** suits these short answers. A real deployment must set it from its own measurements:
+  long prompts take longer to read.
+- **The demo runs its models inside the gateway process.** Real HTTP between them is covered by the tests and the second
+  benchmark, and would add nothing to see.

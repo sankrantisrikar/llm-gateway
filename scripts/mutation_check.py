@@ -30,7 +30,7 @@ MUTANTS = [
     ("no first-token timeout", "policy.py", "first_token_timeout: float | None = 1.0", "first_token_timeout: float | None = None"),
     ("a cut-off answer counts as complete", "core.py", 'raise ProviderError("ended without finishing") from None', "return"),
     ("unknown fields are ignored", "request.py", "raise InvalidRequest(f\"Not supported: {', '.join(unknown)}.\")", "pass"),
-    ("the connection to the model stays open", "openai.py", "response.close()", "response.release()"),
+    ("the connection to the model stays open", "openai.py", "response.close()  # closes", "pass  # closes"),
 ]
 
 

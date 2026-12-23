@@ -204,6 +204,8 @@ def test_the_queue_is_as_long_as_the_deadline_allows():
         gateway, _ = one_model(slots=2)
         await warm_up(gateway, 20)
         results = await asyncio.gather(*(outcome(gateway, request(f"q{n}", patience=patience)) for n in range(100)))
+        late = sum(isinstance(result, DeadlineExceeded) for result, _ in results)
+        assert late <= 2  # those who would not make it were refused at once
         return sum(isinstance(result, tuple) for result, _ in results)
 
     short, long = clock.run(admitted(2)), clock.run(admitted(8))
