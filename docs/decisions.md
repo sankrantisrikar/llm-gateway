@@ -75,6 +75,10 @@ tests and simulations run the **same gateway code** on a loop whose clock jumps 
 take a moment and give the same result every time, which lets CI check the committed numbers exactly. A second benchmark
 runs over real HTTP in separate processes and real time, to see whether the simulation can be believed.
 
+**Changed** after running on Linux: the results differed from macOS in the fourth digit. Random arrival times use a
+logarithm whose last bits depend on the operating system, and that changed the order of events. Arrivals are now whole
+microseconds. Single requests, not only averages, are identical on both systems.
+
 ## 8. How it is compared
 
 Three policies, same traffic (paired by seed):

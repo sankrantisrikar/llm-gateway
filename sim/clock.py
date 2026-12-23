@@ -20,6 +20,7 @@ class SimulatedLoop(asyncio.SelectorEventLoop):
     def __init__(self):
         self._clock = _JumpingSelector()
         super().__init__(self._clock)
+        self._clock_resolution = 1e-9  # asyncio runs timers this close together at once; the default is the machine's
 
     def time(self):
         return self._clock.now

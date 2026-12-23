@@ -34,7 +34,8 @@ def schedule(rate, seconds, seed, patience=(2.0,)):
     rng = random.Random(seed)
     arrivals, at = [], rng.expovariate(rate)
     while at < seconds:
-        arrivals.append(Arrival(at, f"question {seed}-{len(arrivals)}", rng.choice(patience)))
+        # Whole microseconds: the last digits of a logarithm differ between operating systems.
+        arrivals.append(Arrival(round(at, 6), f"question {seed}-{len(arrivals)}", rng.choice(patience)))
         at += rng.expovariate(rate)
     return arrivals
 
