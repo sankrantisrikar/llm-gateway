@@ -12,7 +12,7 @@ const STEPS = [
   { title: "Provider A works again", next: "Next: too many users", kind: "traffic",
     text: "The breaker does not trust it yet. One request at a time goes to A, and after three good answers the breaker closes. Without protection, A is simply used again." },
   { title: "Twice as many users as A can serve, and no B", next: "Next: someone hangs up", kind: "traffic",
-    text: "Protection cannot create capacity. It refuses at once whoever would not get an answer in time, so the others do. Without it, everyone queues, and soon nobody is served in time." },
+    text: "Protection cannot create capacity. It refuses at once whoever would not get an answer in time, so the others do. Without it, everyone queues, and soon hardly anyone is served in time." },
   { title: "A caller asks for a long story, then leaves", next: "Next: twenty people, one question", kind: "hangup",
     text: "The caller closes the window after one second. The gateway hangs up on the model too, so it stops writing and its slot is free." },
   { title: "Twenty people ask the same thing at once", next: "Next: what it adds up to", kind: "shared",

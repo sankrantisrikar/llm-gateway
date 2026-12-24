@@ -36,7 +36,8 @@ def routing_results():
 
 
 def table(head, rows):
-    lines = ["| " + " | ".join(head) + " |", "| --- |" + " ---: |" * (len(head) - 1)]
+    is_text = [str(cell)[:1].isalpha() and cell != "gave up" for cell in rows[0]]
+    lines = ["| " + " | ".join(head) + " |", "| " + " | ".join("---" if text else "---:" for text in is_text) + " |"]
     return "\n".join(lines + ["| " + " | ".join(map(str, row)) + " |" for row in rows])
 
 
@@ -89,7 +90,7 @@ def situations():
             rows.append([title, policy_title, f"{percent(c['in_time'])} ± {100 * c['in_time_margin']:.1f}",
                          percent(c["first_choice"]), percent(c["refused"]), percent(c["late"]), percent(c["failed"]),
                          *(seconds(c[p], patience) for p in ("p50", "p95", "p99"))])
-    return table(["Situation", "Policy", "In time", "of which first choice", "Refused", "Gave up", "Failed",
+    return table(["Situation", "Policy", "In time", "By first choice", "Refused", "Gave up", "Failed",
                   "p50", "p95", "p99"], rows)
 
 

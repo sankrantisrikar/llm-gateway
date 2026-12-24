@@ -24,7 +24,7 @@ check and the breaker win clearly.
 ## Likely questions
 
 **Why open-loop?** Real users do not wait for each other. A closed loop sends less when the server slows down, so it never
-sees the queue. Same server, same intended load of 1.5 times capacity: p99 was 1.1 s closed and over 29 s open.
+sees the queue. Same server, same intended load of 1.5 times capacity: the median was 0.7 s closed and 15 s open.
 
 **Why does goodput collapse without protection, even though callers who leave are dropped?** First come, first served means
 the next in line has always waited almost the whole deadline. The model works all the time, on answers that arrive late.
@@ -57,4 +57,9 @@ the slots. Share the limit in a store, or give each copy its part.
 
 ## Resume bullets
 
-RESUME
+- Built an OpenAI-compatible LLM gateway in Python (asyncio) with deadline-aware admission, circuit breaking, streaming
+  fallback and cancellation that reaches the model. During a simulated provider hang, 98% of requests were answered in time
+  against 71% with fixed limits and 66% without protection (20 paired open-loop runs, p < 0.001).
+- Ran the same gateway code in simulated time, bit-identical on macOS and Linux, and checked it against real HTTP. Routing
+  between two local Qwen3 models raised correct, on-time answers from 49% to 63% at the larger model's capacity, and gave no
+  gain at twice that load.

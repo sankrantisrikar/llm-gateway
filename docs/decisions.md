@@ -109,7 +109,7 @@ Hedging, semantic caching (similar questions can have different answers), priori
 
 ## 10. After the results
 
-- **The simple queue is better in steady overload**, by 1 to 3 points. More caution (4 deviations) would close the gap. The
+- **The simple queue is better in steady overload**, by 0.5 to 3 points. More caution (4 deviations) would close the gap. The
   setting stays at 2, because it was chosen in advance and changing it now would fit the test.
 - **First-token timeout of 1 second** suits these short answers. A real deployment must set it from its own measurements:
   long prompts take longer to read.

@@ -15,5 +15,5 @@
 <text x="350" y="366" text-anchor="middle">Requests per second</text>
 <polyline points="152.8,197.8 208.5,123.5 245.6,85.8 282.7,142.8 338.4,214.9 431.2,270.8 616.8,304.9" fill="none" stroke="#a12a22" stroke-width="3"/>
 <polyline points="152.8,197.8 208.5,123.5 245.6,79.9 282.7,69.4 338.4,68.6 431.2,67.6 616.8,67.9" fill="none" stroke="#526070" stroke-width="3" stroke-dasharray="7 5"/>
-<polyline points="152.8,197.8 208.5,123.5 245.6,79.3 282.7,70.9 338.4,74.0 431.2,81.0 616.8,86.6" fill="none" stroke="#0e5a63" stroke-width="3"/>
+<polyline points="152.8,197.8 208.5,123.5 245.6,79.3 282.7,70.9 338.4,74.0 431.2,81.1 616.8,86.6" fill="none" stroke="#0e5a63" stroke-width="3"/>
 <text x="535.5999999999999" y="54.94999999999999" text-anchor="middle" fill="#526070">simple limits</text><text x="535.5999999999999" y="109.20000000000002" text-anchor="middle" fill="#0e5a63" font-weight="600">this gateway</text><text x="419.59999999999997" y="242.5" fill="#a12a22" font-weight="600">no protection</text></svg>
