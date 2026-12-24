@@ -1,0 +1,31 @@
+{
+ "about": {
+  "date": "2026-12-24",
+  "commit": "52b7421",
+  "uncommitted_changes": false,
+  "machine": "Apple M4",
+  "cores": 10,
+  "system": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "aiohttp": "3.14.5",
+  "load_average_at_start": [
+   6.0,
+   5.4,
+   5.0
+  ]
+ },
+ "seconds_for_the_whole_answer": 14.64,
+ "left_after_seconds": 1.0,
+ "model_idle_after_leaving": [
+  0.036,
+  0.035,
+  0.034,
+  0.046,
+  0.034,
+  0.036,
+  0.045,
+  0.046,
+  0.047,
+  0.047
+ ]
+}

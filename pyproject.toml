@@ -1,0 +1,20 @@
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "A gateway for language models that decides by deadline: who can still answer in time, or nobody"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["aiohttp==3.14.5"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/mutation_check.py" = ["E501"]

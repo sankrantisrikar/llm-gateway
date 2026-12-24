@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Gateway: one outage, with and without protection</title>
+<meta name="description" content="The same requests sent to two gateways during an outage. One of them decides by deadline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 22h8L22 9M22 22h8' stroke='%230e5a63' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="replay-notice" id="notice" hidden></p>
+<main aria-busy="true">
+  <header>
+    <h1>One outage, two gateways</h1>
+    <p class="lead">A gateway passes questions from users to language models. Here every request is sent twice: to a gateway that only forwards, and to one that asks “can this still be answered in time?”</p>
+    <p class="actions"><button class="primary" id="start" disabled>Loading…</button> <a href="https://github.com/sankrantisrikar/llm-gateway">Code and measurements</a></p>
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <p class="soft small">The gateways, queues and breakers are real. The models and the users are simulated.</p>
+  </header>
+
+  <section id="stage" aria-label="Both gateways side by side">
+    <div id="lanes"></div>
+    <ul class="key" id="key" aria-label="What the marks mean">
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="by-a" cx="7" cy="7" r="4"/></svg>answered by A</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><path class="by-b" d="M7 1.5 12.5 7 7 12.5 1.5 7Z"/></svg>answered by B</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><path class="refused" d="M3 3 11 11M11 3 3 11"/></svg>refused at once</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><path class="late" d="M1.5 2.5h11L7 12.5Z"/></svg>no answer</li>
+    </ul>
+
+    <div class="sheet" id="hangup" hidden>
+      <h2>Tokens written by provider A</h2>
+      <div class="bar"><i id="written"></i><b id="left" hidden><span>caller left</span></b></div>
+      <p class="figure"><strong id="written-count">0</strong> of 400 tokens</p>
+      <p class="soft" id="caller">The caller is reading.</p>
+    </div>
+
+    <div class="sheet" id="shared" hidden>
+      <h2>Twenty people, two companies, one question</h2>
+      <div class="companies">
+        <div><h3>Alder</h3><div class="people" id="alder"></div></div>
+        <div><h3>Birch</h3><div class="people" id="birch"></div></div>
+      </div>
+      <p class="figure"><strong id="calls">0</strong> calls to provider A, <strong id="answers">0</strong> answers</p>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Longer runs</h2>
+    <figure>
+      <img src="overload.svg" width="720" height="380" alt="Answers in time per second against requests per second. Without protection they fall from 15 at capacity to 1 at three times capacity. Simple limits and this gateway both stay at 15 to 16.">
+      <figcaption>One provider that can serve 16 requests a second, in simulated time: 20 runs of 60 seconds per point. A fixed queue does as well here, even slightly better. The deadline check pays off when deadlines differ or a provider slows down or hangs.</figcaption>
+    </figure>
+    <p><a href="https://github.com/sankrantisrikar/llm-gateway/blob/main/docs/benchmarks.md">All measurements</a>, including runs over real HTTP and with two local language models.</p>
+  </section>
+</main>
+
+<section id="guide" aria-label="Guided demo" hidden>
+  <div>
+    <p class="count" id="count"></p>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <p id="outcome" aria-live="polite"></p>
+    <p class="actions"><button class="primary" id="next"></button> <button id="close">Close</button></p>
+  </div>
+</section>
+
+<template id="lane">
+  <article class="sheet lane">
+    <h2></h2>
+    <svg class="wiring" viewBox="0 0 360 150" aria-hidden="true">
+      <path class="wire" d="M44 75H120"/>
+      <path class="wire" d="M186 62 214 40"/><path class="wire" d="M240 40H262"/>
+      <path class="wire" d="M186 88 214 112H262"/>
+      <g class="switch"><path d="M214 40H240"/></g><circle class="pin" cx="214" cy="40" r="3"/><circle class="pin" cx="240" cy="40" r="3"/>
+      <text class="switch-text" x="227" y="20" text-anchor="middle"></text>
+      <circle class="node" cx="26" cy="75" r="17"/><text x="26" y="79" text-anchor="middle">users</text>
+      <rect class="node" x="120" y="50" width="66" height="50" rx="6"/><text x="153" y="70" text-anchor="middle">gateway</text>
+      <text class="waiting" x="153" y="88" text-anchor="middle"></text>
+      <g class="provider a"><rect class="node" x="262" y="12" width="96" height="56" rx="6"/><text x="270" y="28">A, better</text><g class="slots"></g><text class="note" x="270" y="62"></text></g>
+      <g class="provider b"><rect class="node" x="262" y="84" width="96" height="56" rx="6"/><text x="270" y="100">B, faster</text><g class="slots"></g><text class="note" x="270" y="134"></text></g>
+      <g class="moving"></g>
+    </svg>
+    <h3>How long each user waited</h3>
+    <svg class="chart" role="img" aria-label="No requests yet"></svg>
+    <dl><div><dt>In time</dt><dd class="good">0</dd></div><div><dt>Refused at once</dt><dd class="no">0</dd></div><div><dt>No answer</dt><dd class="bad">0</dd></div></dl>
+  </article>
+</template>
+<script type="module" src="app.js"></script>
+</body>
+</html>

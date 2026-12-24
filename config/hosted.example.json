@@ -1,0 +1,10 @@
+{
+  "providers": [
+    {"name": "hosted", "base_url": "https://api.example.com/v1", "model": "your-model", "slots": 8, "api_key_env": "HOSTED_API_KEY"},
+    {"name": "small", "base_url": "http://127.0.0.1:8082/v1", "model": "qwen3-0.6b", "slots": 4}
+  ],
+  "routes": {"auto": ["hosted", "small"]},
+  "keys": {"demo-alder": "alder", "demo-birch": "birch"},
+  "default_deadline_ms": 10000,
+  "policy": "full"
+}

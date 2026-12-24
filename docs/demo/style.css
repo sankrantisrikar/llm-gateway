@@ -1,0 +1,101 @@
+:root { --accent: #0e5a63; --by-b: #6a4bb0; }
+@media (prefers-color-scheme: dark) { :root { --accent: #8fd3dc; --accent-ink: #0b2226; --by-b: #c3aef5; } }
+
+body.guided { padding-bottom: var(--guide-height, 15rem); }
+main { max-width: 72rem; margin: 0 auto; padding: var(--s3); }
+.replay-notice { margin: 0; font-size: .9rem; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.1; letter-spacing: -.025em; margin: var(--s2) 0; }
+h2 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 var(--s2); }
+h3 { font-size: .9rem; font-weight: 600; margin: 0 0 var(--s1); }
+.lead { max-width: 68ch; font-size: 1.08rem; margin: 0 0 var(--s3); }
+.soft { color: var(--soft); }
+.small { font-size: .9rem; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0 0 var(--s2); }
+a { color: var(--accent); }
+button { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--soft); border-radius: 6px; padding: .5rem 1rem; min-height: 2.75rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.problem { background: var(--no-wash); color: var(--no); padding: var(--s3); border-radius: var(--radius); }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+
+#stage { margin-top: var(--s3); scroll-margin-top: var(--s2); }
+.replay #stage { scroll-margin-top: 3.2rem; }
+#lanes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.lane { min-width: 0; }
+svg { display: block; }
+.wiring { width: 100%; max-width: 30rem; margin: 0 auto var(--s2); }
+svg text { fill: var(--ink); font: 12px var(--font); }
+.wiring .note, .wiring .waiting { fill: var(--soft); font-size: 11px; }
+.wire, .switch path { stroke: var(--soft); stroke-width: 2; fill: none; }
+.switch path { stroke-width: 3; stroke-linecap: round; transform-origin: 214px 40px; transition: transform .25s; }
+.switch.open path { transform: rotate(-38deg); stroke: var(--no); }
+.switch.half path { transform: rotate(-16deg); stroke: var(--wait); }
+.pin { fill: var(--soft); }
+.switch-text { font-weight: 600; font-size: 11px; }
+.node { fill: var(--sunk); stroke: var(--soft); }
+.provider.down .node { stroke: var(--no); fill: var(--no-wash); stroke-dasharray: 5 3; }
+.provider.off { opacity: .4; }
+.slot { fill: none; stroke: var(--soft); }
+.slot.busy { fill: var(--accent); stroke: var(--accent); }
+.b .slot.busy { fill: var(--by-b); stroke: var(--by-b); }
+.moving circle { fill: var(--accent); }
+
+.chart { width: 100%; height: 10.5rem; overflow: hidden; }
+.chart text { fill: var(--soft); }
+.grid { stroke: var(--line); }
+.limit { stroke: var(--no); stroke-dasharray: 5 4; }
+.outage { fill: var(--no-wash); }
+.by-a { fill: var(--accent); }
+.by-b { fill: var(--by-b); }
+.refused { stroke: var(--wait); stroke-width: 1.8; fill: none; }
+.late { fill: var(--no); }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); padding: 0; margin: var(--s2) 0 0; font-size: .9rem; }
+.key li { display: flex; align-items: center; gap: .4rem; }
+.key svg { width: 14px; height: 14px; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin: var(--s2) 0 0; }
+dt { font-size: .85rem; color: var(--soft); }
+dd { margin: 0; font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
+dd.good { color: var(--yes); } dd.no { color: var(--wait); } dd.bad { color: var(--no); }
+
+.bar { position: relative; height: 2.5rem; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; margin: 2.2rem 0 var(--s3); }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px 0 0 5px; }
+.bar b { position: absolute; top: -.4rem; bottom: -.4rem; border-left: 3px solid var(--no); }
+.bar b span { position: absolute; bottom: 100%; left: 0; white-space: nowrap; font-size: .9rem; color: var(--no); }
+.figure { font-size: 1.1rem; margin: 0 0 var(--s1); }
+.figure strong { font-size: 1.8rem; }
+.companies { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s3); }
+.people { display: flex; flex-wrap: wrap; gap: 6px; }
+.people i { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--soft); }
+.people i.answered { background: var(--accent); border-color: var(--accent); }
+
+#results { margin-top: var(--s5); scroll-margin-top: 3.5rem; }
+figure { margin: 0 0 var(--s3); }
+figure img { display: block; width: 100%; max-width: 45rem; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+figcaption { max-width: 45rem; margin-top: var(--s2); color: var(--soft); font-size: .95rem; }
+
+#guide { position: fixed; inset: auto 0 0; z-index: 6; background: var(--sheet); border-top: 3px solid var(--accent); box-shadow: 0 -6px 20px rgb(0 0 0 / .12); }
+#guide > div { max-width: 72rem; margin: 0 auto; padding: var(--s2) var(--s3); display: grid; grid-template-columns: 1fr auto; column-gap: var(--s4); }
+#guide > div > * { grid-column: 1; }
+#guide .actions { grid-column: 2; grid-row: 1 / 6; align-self: center; margin: 0; }
+#guide p { margin: 0; max-width: 90ch; }
+#guide h2 { margin: 0; }
+.count { font-size: .9rem; color: var(--soft); }
+#outcome { font-weight: 600; min-height: 1.5em; }
+
+@media (max-width: 720px) {
+  main { padding: var(--s2) var(--s3); }
+  #lanes { grid-template-columns: 1fr; gap: var(--s2); }
+  .lane { padding: var(--s2) var(--s3); }
+  .lane h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chart { height: 6.5rem; }
+  /* While the guide covers the lower half, the side that changes keeps its wiring; the other keeps its chart. */
+  .guided .lane:first-child .wiring, .guided dl { display: none; }
+  .guided .lane h2 { margin: 0; font-size: 1rem; }
+  .replay #stage { scroll-margin-top: 4.6rem; }
+  dl { margin-top: 0; }
+  dl div { display: flex; flex-direction: column-reverse; }
+  dd { font-size: 1.15rem; } dt { font-size: .8rem; }
+  #guide > div { display: block; font-size: .95rem; }
+  #guide .actions { margin-top: var(--s2); flex-wrap: nowrap; }
+  #guide .primary { flex: 1; }
+}
